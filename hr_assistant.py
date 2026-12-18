@@ -29,7 +29,11 @@ async def main() -> None:
 
     try:
         result = await hr_agent.run(
-            task="Write a 5-line job description for a Junior Python Developer."
+            task=(
+                "Write a 5-line job description for a Junior Python Developer. "
+                "Put each line on its own line: exactly 5 lines, one sentence "
+                "per line, with no title, bullets or numbering."
+            )
         )
         # The last message in the result is the agent's reply.
         print(result.messages[-1].content)
