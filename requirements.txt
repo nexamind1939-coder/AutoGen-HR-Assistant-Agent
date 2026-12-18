@@ -1,6 +1,3 @@
 autogen-agentchat==0.7.5
-autogen-ext[anthropic]==0.7.5
-# autogen-ext 0.7.5 always sends `temperature`, which anthropic>=1.0 rejects
-anthropic<1.0
-tiktoken
+autogen-ext[openai]==0.7.5
 python-dotenv

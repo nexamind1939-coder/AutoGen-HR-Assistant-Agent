@@ -10,24 +10,15 @@ import os
 
 from dotenv import load_dotenv
 from autogen_agentchat.agents import AssistantAgent
-from autogen_core.models import ModelFamily
-from autogen_ext.models.anthropic import AnthropicChatCompletionClient
+from autogen_ext.models.openai import OpenAIChatCompletionClient
 
 
 async def main() -> None:
-    load_dotenv()  # reads ANTHROPIC_API_KEY from a local .env file, if present
+    load_dotenv()  # reads OPENAI_API_KEY and OPENAI_MODEL from a local .env file
 
-    model_client = AnthropicChatCompletionClient(
-        model="claude-opus-5-5",
-        api_key=os.environ["ANTHROPIC_API_KEY"],
-        # Explicit model_info so AutoGen doesn't need the model in its built-in table.
-        model_info={
-            "vision": True,
-            "function_calling": True,
-            "json_output": False,
-            "structured_output": False,
-            "family": ModelFamily.UNKNOWN,
-        },
+    model_client = OpenAIChatCompletionClient(
+        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        api_key=os.environ["OPENAI_API_KEY"],
     )
 
     hr_agent = AssistantAgent(
